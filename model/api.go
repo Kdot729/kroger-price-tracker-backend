@@ -9,7 +9,7 @@ type ProductBase struct {
 
 type Product struct {
 	ProductBase
-	Items []ProductItem `json:"items"`
+	Items ProductItems `json:"items"`
 }
 
 type ProductItem struct {
