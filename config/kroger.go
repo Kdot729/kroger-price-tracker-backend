@@ -10,6 +10,7 @@ type KrogerConfig struct {
 	ClientID     string
 	ClientSecret string
 	LocationID   string
+	DatabaseURL  string
 }
 
 func LoadEnv() (KrogerConfig, error) {
@@ -32,9 +33,15 @@ func LoadEnv() (KrogerConfig, error) {
 		return KrogerConfig{}, err
 	}
 
+	databaseUrl, err := coreModuleEnv.RequiredEnv(env, "DATABASE_URL")
+	if err != nil {
+		return KrogerConfig{}, err
+	}
+
 	return KrogerConfig{
 		ClientID:     clientID,
 		ClientSecret: clientSecret,
 		LocationID:   locationID,
+		DatabaseURL:  databaseUrl,
 	}, nil
 }
