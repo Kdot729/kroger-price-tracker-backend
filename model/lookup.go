@@ -6,3 +6,5 @@ type CategoryLookup struct {
 	Category   string
 	TargetUPCs coreModuleType.StringSlice
 }
+
+type CategoriesLookup []CategoryLookup

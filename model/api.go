@@ -12,9 +12,13 @@ type Product struct {
 	Items ProductItems `json:"items"`
 }
 
+type Products []Product
+
 type ProductItem struct {
 	Price Price `json:"price"`
 }
+
+type ProductItems []ProductItem
 
 type Price struct {
 	Regular *float64 `json:"regular"`
@@ -22,5 +26,5 @@ type Price struct {
 }
 
 type ProductSearchResponse struct {
-	Data []Product `json:"data"`
+	Data Products `json:"data"`
 }
