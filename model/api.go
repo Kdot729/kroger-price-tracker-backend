@@ -1,7 +1,6 @@
 package model
 
 type ProductBase struct {
-	ProductID   string `json:"productId"`
 	UPC         string `json:"upc"`
 	Description string `json:"description"`
 	Brand       string `json:"brand"`
