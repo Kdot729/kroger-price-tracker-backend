@@ -61,7 +61,8 @@ func FetchProductsByCategory(
 		var result krogerPriceTrackerModel.ProductSearchResponse
 
 		if err := json.Unmarshal(body, &result); err != nil {
-			panic(string(body))
+			fmt.Printf("unmarshal error: %v\n", err)
+			panic(err)
 		}
 
 		if len(result.Data) == 0 {
