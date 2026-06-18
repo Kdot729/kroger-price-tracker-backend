@@ -7,10 +7,13 @@ import (
 )
 
 type KrogerConfig struct {
-	ClientID     string
-	ClientSecret string
-	LocationID   string
-	DatabaseURL  string
+	ClientID              string
+	ClientSecret          string
+	LocationID            string
+	DatabaseURL           string
+	ProductWatchlistTable string
+	ProductsTable         string
+	ProductPricesTable    string
 }
 
 func LoadEnv() (KrogerConfig, error) {
@@ -38,10 +41,28 @@ func LoadEnv() (KrogerConfig, error) {
 		return KrogerConfig{}, err
 	}
 
+	productWatchlistTable, err := coreModuleEnv.RequiredEnv(env, "PRODUCT_WATCHLIST_TABLE")
+	if err != nil {
+		return KrogerConfig{}, err
+	}
+
+	productsTable, err := coreModuleEnv.RequiredEnv(env, "PRODUCTS_TABLE")
+	if err != nil {
+		return KrogerConfig{}, err
+	}
+
+	productPricesTable, err := coreModuleEnv.RequiredEnv(env, "PRODUCTS_PRICES_TABLE")
+	if err != nil {
+		return KrogerConfig{}, err
+	}
+
 	return KrogerConfig{
-		ClientID:     clientID,
-		ClientSecret: clientSecret,
-		LocationID:   locationID,
-		DatabaseURL:  databaseUrl,
+		ClientID:              clientID,
+		ClientSecret:          clientSecret,
+		LocationID:            locationID,
+		DatabaseURL:           databaseUrl,
+		ProductWatchlistTable: productWatchlistTable,
+		ProductsTable:         productsTable,
+		ProductPricesTable:    productPricesTable,
 	}, nil
 }
