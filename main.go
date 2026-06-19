@@ -1,8 +1,10 @@
 package main
 
 import (
-	"database/sql"
+	"context"
 	"log"
+
+	"github.com/jackc/pgx/v5/pgxpool"
 
 	krogerPriceTrackerConfig "kroger-price-tracker-backend/config"
 	krogerPriceTrackerDatabase "kroger-price-tracker-backend/database"
@@ -13,18 +15,23 @@ import (
 
 func main() {
 
+	ctx := context.Background()
+
 	krogerConfig, err := krogerPriceTrackerConfig.LoadEnv()
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	database, err := sql.Open("postgres", krogerConfig.DatabaseURL)
+	database, err := pgxpool.New(
+		ctx,
+		krogerConfig.DatabaseURL,
+	)
 	if err != nil {
 		log.Fatal(err)
 	}
 	defer database.Close()
 
-	if err := database.Ping(); err != nil {
+	if err := database.Ping(ctx); err != nil {
 		log.Fatal("database unreachable:", err)
 	}
 
@@ -33,7 +40,11 @@ func main() {
 		krogerConfig.ClientSecret,
 	)
 
-	categoryMap, err := krogerPriceTrackerDatabase.LoadCategoryUPCs(database, krogerConfig.ProductWatchlistTable)
+	categoryMap, err := krogerPriceTrackerDatabase.LoadCategoryUPCs(
+		ctx,
+		database,
+		krogerConfig.ProductWatchlistTable,
+	)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -57,16 +68,12 @@ func main() {
 
 			productRows = append(
 				productRows,
-				krogerPriceTrackerMapper.ToProductRow(
-					product,
-				),
+				krogerPriceTrackerMapper.ToProductRow(product),
 			)
 
 			productPriceRows = append(
 				productPriceRows,
-				krogerPriceTrackerMapper.ToProductPriceRow(
-					product,
-				),
+				krogerPriceTrackerMapper.ToProductPriceRow(product),
 			)
 		}
 	}

@@ -1,12 +1,12 @@
 package database
 
 import (
-	"database/sql"
+	"context"
 	"fmt"
 
 	coreModuleType "go-core-module/types"
 
-	_ "github.com/lib/pq"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type CategoryUPC struct {
@@ -14,13 +14,18 @@ type CategoryUPC struct {
 	TargetUPC string
 }
 
-func LoadCategoryUPCs(database *sql.DB, productWatchlistTable string) (coreModuleType.StringSetMap, error) {
+func LoadCategoryUPCs(
+	ctx context.Context,
+	database *pgxpool.Pool,
+	productWatchlistTable string,
+) (coreModuleType.StringSetMap, error) {
+
 	query := fmt.Sprintf(`
 		SELECT category, target_upc
 		FROM %s
 	`, productWatchlistTable)
 
-	rows, err := database.Query(query)
+	rows, err := database.Query(ctx, query)
 	if err != nil {
 		return nil, err
 	}
@@ -29,6 +34,7 @@ func LoadCategoryUPCs(database *sql.DB, productWatchlistTable string) (coreModul
 	result := make(coreModuleType.StringSetMap)
 
 	for rows.Next() {
+
 		var categoryUPC CategoryUPC
 
 		if err := rows.Scan(
