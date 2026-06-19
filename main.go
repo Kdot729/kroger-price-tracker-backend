@@ -77,4 +77,22 @@ func main() {
 			)
 		}
 	}
+
+	if err := krogerPriceTrackerDatabase.InsertProducts(
+		ctx,
+		database,
+		krogerConfig.ProductsTable,
+		productRows,
+	); err != nil {
+		log.Fatal(err)
+	}
+
+	if err := krogerPriceTrackerDatabase.InsertProductPrices(
+		ctx,
+		database,
+		krogerConfig.ProductPricesTable,
+		productPriceRows,
+	); err != nil {
+		log.Fatal(err)
+	}
 }
