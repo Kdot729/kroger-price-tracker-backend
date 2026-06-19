@@ -1,4 +1,4 @@
-module kroger-pricer-tracker-backend
+module kroger-price-tracker-backend
 
 go 1.24.4
 

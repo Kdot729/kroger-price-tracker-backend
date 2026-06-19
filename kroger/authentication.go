@@ -7,7 +7,7 @@ import (
 	"net/url"
 	"strings"
 
-	krogerPriceTrackerModel "kroger-pricer-tracker-backend/model"
+	krogerPriceTrackerModel "kroger-price-tracker-backend/model"
 )
 
 func GetAccessToken(

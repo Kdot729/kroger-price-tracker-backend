@@ -4,11 +4,11 @@ import (
 	"database/sql"
 	"log"
 
-	krogerPriceTrackerConfig "kroger-pricer-tracker-backend/config"
-	krogerPriceTrackerDatabase "kroger-pricer-tracker-backend/database"
-	krogerPriceTrackerKroger "kroger-pricer-tracker-backend/kroger"
-	krogerPriceTrackerMapper "kroger-pricer-tracker-backend/mapper"
-	krogerPriceTrackerModel "kroger-pricer-tracker-backend/model"
+	krogerPriceTrackerConfig "kroger-price-tracker-backend/config"
+	krogerPriceTrackerDatabase "kroger-price-tracker-backend/database"
+	krogerPriceTrackerKroger "kroger-price-tracker-backend/kroger"
+	krogerPriceTrackerMapper "kroger-price-tracker-backend/mapper"
+	krogerPriceTrackerModel "kroger-price-tracker-backend/model"
 )
 
 func main() {

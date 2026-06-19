@@ -1,7 +1,7 @@
 package service
 
 import (
-	krogerPriceTrackerModel "kroger-pricer-tracker-backend/model"
+	krogerPriceTrackerModel "kroger-price-tracker-backend/model"
 )
 
 func ExtractRegularPrice(items krogerPriceTrackerModel.ProductItems) *float64 {

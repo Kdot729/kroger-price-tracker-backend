@@ -1,7 +1,7 @@
 package mapper
 
 import (
-	krogerPriceTrackerModel "kroger-pricer-tracker-backend/model"
+	krogerPriceTrackerModel "kroger-price-tracker-backend/model"
 )
 
 func ToProductWatchlistRow(

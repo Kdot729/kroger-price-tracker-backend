@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"net/url"
 
-	krogerPriceTrackerModel "kroger-pricer-tracker-backend/model"
+	krogerPriceTrackerModel "kroger-price-tracker-backend/model"
 )
 
 func FetchProductsByCategory(
