@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	coreModuleType "go-core-module/types"
+	coreModuleType "github.com/Kdot729/go-core-module/types"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 )

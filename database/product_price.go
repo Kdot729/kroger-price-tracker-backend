@@ -6,8 +6,9 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	coreModuleType "go-core-module/types"
 	krogerPriceTrackerModel "kroger-price-tracker-backend/model"
+
+	coreModuleType "github.com/Kdot729/go-core-module/types"
 )
 
 func InsertProductPrices(

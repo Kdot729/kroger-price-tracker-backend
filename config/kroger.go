@@ -3,7 +3,7 @@ package config
 import (
 	"github.com/joho/godotenv"
 
-	coreModuleEnv "go-core-module/config/env"
+	coreModuleEnv "github.com/Kdot729/go-core-module/config/env"
 )
 
 type KrogerConfig struct {

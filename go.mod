@@ -3,6 +3,7 @@ module kroger-price-tracker-backend
 go 1.25.0
 
 require (
+	github.com/Kdot729/go-core-module v0.1.1
 	github.com/jackc/pgx/v5 v5.10.0
 	github.com/joho/godotenv v1.5.1
 )

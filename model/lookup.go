@@ -1,6 +1,6 @@
 package model
 
-import coreModuleType "go-core-module/types"
+import coreModuleType "github.com/Kdot729/go-core-module/types"
 
 type CategoryLookup struct {
 	Category   string
