@@ -1,0 +1,82 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      # Install Atlas CLI
+      - curl -sSf https://atlasgo.sh | sh
+
+  pre_build:
+    commands:
+      # Login to ECR
+      - |
+        aws ecr get-login-password --region "$AWS_DEFAULT_REGION" \
+        | docker login \
+            --username AWS \
+            --password-stdin \
+            "$AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com"
+
+      # Configure SSH
+      - eval "$(ssh-agent -s)"
+      - mkdir -p ~/.ssh
+      - chmod 700 ~/.ssh
+      - ssh-keyscan github.com >> ~/.ssh/known_hosts
+
+      - echo "$ATLAS_GITHUB_SSH_KEY" | tr -d '\r' | ssh-add -
+
+      - |
+        git clone \
+          --branch "$ATLAS_GITHUB_BRANCH" \
+          git@github.com:${ATLAS_GITHUB_OWNER}/${ATLAS_GITHUB_REPO}.git \
+          atlas
+
+      - ls -R atlas
+
+      - export DATABASE_URL="postgres://${DB_USERNAME}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}?sslmode=require"
+
+      - echo "DATABASE_URL host=${DB_HOST}:${DB_PORT} db=${DB_NAME} user=${DB_USERNAME}"
+      - |
+        atlas migrate apply \
+          --dir "file://atlas/migrations" \
+          --url "$DATABASE_URL" \
+
+      # Switch SSH keys for Docker build
+      - ssh-add -D
+      - echo "$ETL_GITHUB_SSH_KEY" | tr -d '\r' | ssh-add -
+
+      - export DOCKER_BUILDKIT=1
+
+  build:
+    commands:
+      - |
+        docker buildx build \
+          --ssh default=$SSH_AUTH_SOCK \
+          --load \
+          -t "$IMAGE_REPO_NAME:$IMAGE_TAG" \
+          .
+
+      - |
+        docker tag \
+          "$IMAGE_REPO_NAME:$IMAGE_TAG" \
+          "$AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$IMAGE_REPO_NAME:$IMAGE_TAG"
+
+      - |
+        docker push \
+          "$AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$IMAGE_REPO_NAME:$IMAGE_TAG"
+
+  post_build:
+    commands:
+      - |
+        printf '[{"name":"%s","imageUri":"%s.dkr.ecr.%s.amazonaws.com/%s:%s"}]\n' \
+          "$IMAGE_REPO_NAME" \
+          "$AWS_ACCOUNT_ID" \
+          "$AWS_DEFAULT_REGION" \
+          "$IMAGE_REPO_NAME" \
+          "$IMAGE_TAG" \
+          > "$IMAGE_DEFINITIONS_FILE"
+
+      - cat "$IMAGE_DEFINITIONS_FILE"
+
+artifacts:
+  files:
+    - "$IMAGE_DEFINITIONS_FILE"
