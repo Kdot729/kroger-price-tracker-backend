@@ -45,10 +45,12 @@ phases:
       # Apply Atlas migrations
       - export DATABASE_URL="postgres://${DB_USERNAME}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}?sslmode=require"
 
+      - echo "DATABASE_URL host=${DB_HOST}:${DB_PORT} db=${DB_NAME} user=${DB_USERNAME}"
       - |
         atlas migrate apply \
           --dir "file://atlas/migrations" \
-          --url "$DATABASE_URL"
+          --url "$DATABASE_URL" \
+          --verbose
 
       # Switch SSH keys for Docker build
       - ssh-add -D
