@@ -47,10 +47,9 @@ phases:
 
       - echo "DATABASE_URL host=${DB_HOST}:${DB_PORT} db=${DB_NAME} user=${DB_USERNAME}"
       - |
-        atlas migrate apply \
+        atlas --log-level debug migrate apply \
           --dir "file://atlas/migrations" \
           --url "$DATABASE_URL" \
-          --verbose
 
       # Switch SSH keys for Docker build
       - ssh-add -D
