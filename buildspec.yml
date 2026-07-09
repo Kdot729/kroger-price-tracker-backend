@@ -47,7 +47,7 @@ phases:
 
       - echo "DATABASE_URL host=${DB_HOST}:${DB_PORT} db=${DB_NAME} user=${DB_USERNAME}"
       - |
-        atlas --log-level debug migrate apply \
+        atlas migrate apply \
           --dir "file://atlas/migrations" \
           --url "$DATABASE_URL" \
 
